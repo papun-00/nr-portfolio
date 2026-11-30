@@ -709,132 +709,304 @@ button {
   color: var(--accent-blue);
 }
 
-/* Hero Portrait Frame */
+/* ==========================================================================
+   HERO PORTRAIT CARD (Modern Cyber Double-Bezel Architecture)
+   ========================================================================== */
 .hero-visual {
   position: relative;
   min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   padding: 10px;
 }
-.hero-avatar-frame {
-  position: relative;
-  height: 390px;
-  max-width: 330px;
-  margin: 0 auto;
-  overflow: hidden;
-  border: 1px solid var(--soft-line);
-  border-radius: 200px 200px 22px 22px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(14px);
+
+/* Ambient Radial Glow */
+.hero-portrait-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 110%;
+  height: 110%;
+  background: radial-gradient(circle, rgba(33, 103, 233, 0.18) 0%, rgba(37, 99, 235, 0.06) 45%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(28px);
 }
-.hero-avatar-frame img {
+[data-theme="dark"] .hero-portrait-glow {
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.28) 0%, rgba(59, 130, 246, 0.08) 50%, transparent 70%);
+}
+
+/* Outer Machined Hardware Shell */
+.hero-portrait-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 350px;
+  background: var(--surface);
+  border: 1px solid var(--soft-line);
+  border-radius: 26px;
+  padding: 12px;
+  box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+[data-theme="dark"] .hero-portrait-card {
+  background: rgba(14, 12, 22, 0.82);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px -10px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+}
+
+.hero-portrait-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(33, 103, 233, 0.38);
+  box-shadow: 0 30px 60px -12px rgba(33, 103, 233, 0.2), 0 0 0 1px rgba(33, 103, 233, 0.2) inset;
+}
+
+/* Top Cyber HUD Bar */
+.portrait-hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+}
+
+.hud-status-group {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--heading-color);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.hud-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  animation: pulseGlow 1.8s infinite alternate;
+}
+
+.hud-telemetry {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--other-para-color);
+}
+
+.hud-tag {
+  background: rgba(33, 103, 233, 0.12);
+  color: var(--accent-blue);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 9px;
+}
+
+.hud-coord {
+  font-size: 9.5px;
+}
+
+/* Inner Portrait Container */
+.portrait-photo-container {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--surface-muted);
+  border: 1px solid var(--soft-line);
+}
+
+.portrait-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  display: block;
 }
-.scanner-sweep {
+
+.hero-portrait-card:hover .portrait-img {
+  transform: scale(1.025);
+}
+
+/* Cyber Scanner Beam */
+.portrait-scanner-beam {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
-  box-shadow: 0 0 10px var(--accent-blue);
-  animation: scanSweep 3.5s ease-in-out infinite alternate;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #2167e9 30%, #38bdf8 50%, #2167e9 70%, transparent);
+  box-shadow: 0 0 12px #38bdf8;
+  animation: cyberScan 4s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: 2;
 }
-@keyframes scanSweep {
-  0% { top: 6%; opacity: 0.3; }
-  100% { top: 92%; opacity: 0.85; }
+
+@keyframes cyberScan {
+  0% { top: 4%; opacity: 0.25; }
+  50% { opacity: 0.9; }
+  100% { top: 94%; opacity: 0.25; }
 }
-.hero-image-wash {
+
+/* HUD Target Brackets */
+.hud-corner {
   position: absolute;
-  inset: 50% 0 0;
-  background: linear-gradient(transparent, rgba(2, 1, 14, 0.72));
+  width: 12px;
+  height: 12px;
+  border-color: rgba(33, 103, 233, 0.7);
+  pointer-events: none;
+  z-index: 3;
 }
-.hero-caption {
+.hud-corner-tl { top: 10px; left: 10px; border-top: 2px solid; border-left: 2px solid; border-top-left-radius: 4px; }
+.hud-corner-tr { top: 10px; right: 10px; border-top: 2px solid; border-right: 2px solid; border-top-right-radius: 4px; }
+.hud-corner-bl { bottom: 10px; left: 10px; border-bottom: 2px solid; border-left: 2px solid; border-bottom-left-radius: 4px; }
+.hud-corner-br { bottom: 10px; right: 10px; border-bottom: 2px solid; border-right: 2px solid; border-bottom-right-radius: 4px; }
+
+/* Integrated Floating Badges */
+.portrait-floating-badge {
   position: absolute;
-  right: 18px;
-  bottom: 18px;
-  left: 18px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #1e293b;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.2s ease;
+}
+
+[data-theme="dark"] .portrait-floating-badge {
+  background: rgba(14, 12, 22, 0.88);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f1f5f9;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.portrait-floating-badge:hover {
+  transform: translateY(-2px);
+}
+
+.badge-top-right {
+  top: 14px;
+  right: 14px;
+}
+
+.badge-bottom-left {
+  bottom: 14px;
+  left: 14px;
+}
+
+.badge-icon-shield {
+  color: #10b981;
+}
+
+.badge-icon-lightning {
+  color: #2563eb;
+}
+
+[data-theme="dark"] .badge-icon-lightning {
+  color: #60a5fa;
+}
+
+/* Bottom Identity Capsule */
+.portrait-identity-capsule {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: #fff;
-  z-index: 2;
-}
-.caption-mark {
-  display: grid;
-  width: 36px;
-  height: 36px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--accent-blue);
-  font-family: 'Poppins', sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-}
-.hero-caption strong {
-  display: block;
-  font-size: 13px;
-}
-.hero-caption small {
-  display: block;
-  font-size: 10px;
-  color: rgba(255, 255, 255, 0.8);
-}
-.hero-caption > svg {
-  margin-left: auto;
-  color: #1dd05d;
+  padding: 4px 6px 2px;
 }
 
-.floating-note {
-  position: absolute;
-  z-index: 2;
+.portrait-avatar-chip {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent-blue), #1d4ed8);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: -0.02em;
+  box-shadow: 0 4px 12px rgba(33, 103, 233, 0.35);
+  flex-shrink: 0;
+}
+
+.portrait-bio {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.portrait-name-row {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 9px 13px;
-  border: 1px solid var(--soft-line);
-  border-radius: 12px;
-  background: var(--surface);
-  color: var(--text-color);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(12px);
-  font-size: 11px;
-  font-weight: 600;
+  gap: 6px;
 }
-.note-top {
-  top: 45px;
-  right: -12px;
+
+.portrait-name-row strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--heading-color);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
 }
-.note-bottom {
-  bottom: 45px;
-  left: -12px;
-}
-.note-swatch {
-  width: 20px;
-  height: 20px;
-  border-radius: 6px;
-}
-.hero-orbit {
-  position: absolute;
-  top: 50%;
-  left: -20px;
-  display: grid;
-  width: 68px;
-  height: 68px;
-  place-content: center;
-  border: 1px solid var(--soft-line);
+
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
-  background: var(--surface);
+  background: #10b981;
+  color: #ffffff;
+}
+
+.portrait-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--para-gray-color);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.portrait-meta-row svg {
   color: var(--accent-blue);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 8px;
-  line-height: 1.4;
-  text-align: center;
-  transform: translateY(-50%) rotate(-10deg);
-  box-shadow: var(--shadow);
+  flex-shrink: 0;
+}
+
+.meta-sep {
+  color: var(--soft-line);
+}
+
+.meta-role {
+  color: var(--other-para-color);
+  font-weight: 500;
 }
 
 /* ==========================================================================
@@ -2570,7 +2742,11 @@ button {
     max-width: 360px;
     margin: 0 auto;
   }
-  .hero-avatar-frame {
+  .hero-portrait-card {
+    max-width: 340px;
+    margin: 0 auto;
+  }
+  .portrait-photo-container {
     height: 350px;
   }
   .telemetry-strip {
@@ -3607,16 +3783,32 @@ html, body {
   }
   .hero-visual {
     order: -1;
-    max-width: 280px;
+    max-width: 320px;
     width: 100%;
     margin: 0 auto;
     padding: 0;
   }
-  .hero-avatar-frame {
-    max-width: 260px;
-    width: 100%;
-    height: 280px;
-    border-radius: 130px 130px 18px 18px;
+  .hero-portrait-card {
+    max-width: 300px;
+    padding: 10px;
+    border-radius: 22px;
+  }
+  .portrait-photo-container {
+    height: 310px;
+    border-radius: 16px;
+  }
+  .portrait-floating-badge {
+    padding: 4px 8px;
+    font-size: 9.5px;
+    gap: 4px;
+  }
+  .badge-top-right {
+    top: 10px;
+    right: 10px;
+  }
+  .badge-bottom-left {
+    bottom: 10px;
+    left: 10px;
   }
   .hero h1 {
     font-size: clamp(26px, 8vw, 36px);
@@ -3834,9 +4026,23 @@ html, body {
     height: 28px;
     font-size: 10px;
   }
-  .hero-avatar-frame {
-    max-width: 230px;
-    height: 250px;
+  .hero-portrait-card {
+    max-width: 265px;
+    padding: 8px;
+    border-radius: 18px;
+  }
+  .portrait-photo-container {
+    height: 270px;
+    border-radius: 14px;
+  }
+  .portrait-identity-capsule {
+    gap: 8px;
+    padding: 2px 4px 0;
+  }
+  .portrait-avatar-chip {
+    width: 32px;
+    height: 32px;
+    font-size: 10.5px;
   }
   .hero h1 {
     font-size: clamp(24px, 7vw, 30px);

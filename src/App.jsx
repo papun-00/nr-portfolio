@@ -2678,39 +2678,67 @@ function HomePage({ soundEnabled, isAmbient, toggleAmbient }) {
           </Reveal>
         </div>
         <Reveal className="hero-visual" delay={0.1}>
-          <div className="hero-avatar-frame">
-            <img
-              src={profilePic}
-              alt="Nihar Ranjan Mohapatra portrait"
-              fetchPriority="high"
-            />
-            <div className="scanner-sweep" />
-            <div className="hero-image-wash" />
-            <div className="hero-caption">
-              <span className="caption-mark">NRM</span>
-              <span>
-                <strong>Nihar Ranjan Mohapatra</strong>
-                <small>Bhubaneswar, Odisha • 20.2961° N</small>
-              </span>
-              <ShieldCheck size={18} weight="fill" />
+          <div className="hero-portrait-glow" aria-hidden="true" />
+
+          <div className="hero-portrait-card">
+            {/* Top Cyber Hardware HUD Bar */}
+            <div className="portrait-hud-header">
+              <div className="hud-status-group">
+                <span className="hud-pulse-dot" />
+                <span className="hud-status-text">SYS.ONLINE // DEFENSE ACTIVE</span>
+              </div>
+              <div className="hud-telemetry">
+                <span className="hud-tag">ETH0</span>
+                <span className="hud-coord">20.29°N</span>
+              </div>
             </div>
-          </div>
-          <div className="floating-note note-top">
-            <Shield size={17} weight="fill" style={{ color: "#1dd05d" }} />
-            <span>
-              Defense Posture<br />
-              <small style={{ color: "var(--other-para-color)", fontSize: "9px" }}>Perimeter: Active</small>
-            </span>
-          </div>
-          <div className="floating-note note-bottom">
-            <span className="note-swatch" style={{ background: "var(--accent-blue)" }} />
-            <span>
-              Cyfen Labs Intern<br />
-              <small style={{ color: "var(--other-para-color)", fontSize: "9px" }}>Trainee System Eng.</small>
-            </span>
-          </div>
-          <div className="hero-orbit" aria-hidden="true">
-            CYBER<br />DEFENSE
+
+            {/* Photo Container with Cyber Reticle & Scanner */}
+            <div className="portrait-photo-container">
+              <img
+                src={profilePic}
+                alt="Nihar Ranjan Mohapatra portrait"
+                fetchPriority="high"
+                className="portrait-img"
+              />
+              <div className="portrait-scanner-beam" />
+
+              {/* High-tech HUD Corner Brackets */}
+              <div className="hud-corner hud-corner-tl" />
+              <div className="hud-corner hud-corner-tr" />
+              <div className="hud-corner hud-corner-bl" />
+              <div className="hud-corner hud-corner-br" />
+
+              {/* Floating Verified Shield Badge on Top-Right */}
+              <div className="portrait-floating-badge badge-top-right">
+                <ShieldCheck size={14} weight="fill" className="badge-icon-shield" />
+                <span>Security Researcher</span>
+              </div>
+
+              {/* Floating Experience Badge on Bottom-Left */}
+              <div className="portrait-floating-badge badge-bottom-left">
+                <Lightning size={13} weight="fill" className="badge-icon-lightning" />
+                <span>Cyfen Labs Intern</span>
+              </div>
+            </div>
+
+            {/* Bottom Identity & Location Capsule */}
+            <div className="portrait-identity-capsule">
+              <div className="portrait-avatar-chip">NRM</div>
+              <div className="portrait-bio">
+                <div className="portrait-name-row">
+                  <strong>Nihar Ranjan Mohapatra</strong>
+                  <span className="verified-badge" title="Identity Verified">
+                    <Check size={11} weight="bold" />
+                  </span>
+                </div>
+                <div className="portrait-meta-row">
+                  <span><MapPin size={11} weight="bold" /> Bhubaneswar, Odisha</span>
+                  <span className="meta-sep">•</span>
+                  <span className="meta-role">CSE & Cyber Sec Scholar</span>
+                </div>
+              </div>
+            </div>
           </div>
         </Reveal>
       </section>
